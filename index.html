@@ -886,6 +886,7 @@ async function produtosCloudLoad(){
 }
 
 async function pesagensCloudLoad(){
+ let precisaRecarregar=false; // controla a recarga após migrar registros locais
  const local=(()=>{try{return JSON.parse(localStorage.getItem(PESAGEM_KEY)||"[]")}catch(e){return []}})();
  const localFechadas=(()=>{try{return new Set(JSON.parse(localStorage.getItem(PESAGEM_FECH_KEY)||"[]").flatMap(f=>(f.pesagem_ids||[]).map(String)))}catch(e){return new Set()}})();
 
